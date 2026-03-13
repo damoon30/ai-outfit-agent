@@ -1,0 +1,88 @@
+/** pages/login/login.wxml **/
+<view class="login-container">
+  <view class="logo-section">
+    <view class="logo">👔</view>
+    <text class="app-name">AI穿搭助手</text>
+    <text class="app-slogan">你的私人穿搭顾问</text>
+  </view>
+
+  <view class="form-section">
+    <view class="input-group">
+      <text class="input-label">昵称</text>
+      <input 
+        class="input-field" 
+        placeholder="请输入昵称"
+        value="{{nickName}}"
+        bindinput="onNickNameInput"
+      />
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">性别</text>
+      <view class="gender-selector">
+        <view 
+          class="gender-item {{gender === 'MALE' ? 'active' : ''}}"
+          data-gender="MALE"
+          bindtap="onGenderSelect"
+        >
+          <text class="gender-icon">👨</text>
+          <text>男生</text>
+        </view>
+        <view 
+          class="gender-item {{gender === 'FEMALE' ? 'active' : ''}}"
+          data-gender="FEMALE"
+          bindtap="onGenderSelect"
+        >
+          <text class="gender-icon">👩</text>
+          <text>女生</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">身高 (cm)</text>
+      <input 
+        class="input-field" 
+        type="number"
+        placeholder="例如：175"
+        value="{{height}}"
+        bindinput="onHeightInput"
+      />
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">体重 (kg)</text>
+      <input 
+        class="input-field" 
+        type="number"
+        placeholder="例如：70"
+        value="{{weight}}"
+        bindinput="onWeightInput"
+      />
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">所在城市</text>
+      <input 
+        class="input-field" 
+        placeholder="例如：上海"
+        value="{{city}}"
+        bindinput="onCityInput"
+      />
+    </view>
+  </view>
+
+  <view class="action-section">
+    <button 
+      class="btn-primary login-btn" 
+      bindtap="onLogin"
+      loading="{{loading}}"
+    >
+      开始使用
+    </button>
+  </view>
+
+  <view class="tips">
+    <text>登录即表示同意《用户协议》和《隐私政策》</text>
+  </view>
+</view>

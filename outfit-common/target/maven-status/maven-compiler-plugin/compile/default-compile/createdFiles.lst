@@ -1,0 +1,6 @@
+com/outfit/common/util/IdUtils.class
+com/outfit/common/exception/BusinessException.class
+com/outfit/common/constant/Gender.class
+com/outfit/common/constant/OutfitScene.class
+com/outfit/common/util/JsonUtils.class
+com/outfit/common/constant/ClothingCategory.class

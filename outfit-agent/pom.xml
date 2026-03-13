@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.outfit</groupId>
+        <artifactId>ai-outfit-agent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>outfit-agent</artifactId>
+    <packaging>jar</packaging>
+    <name>Outfit Agent</name>
+    <description>Agent 层 - 编排器、Prompt、Planner</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.outfit</groupId>
+            <artifactId>outfit-domain</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.outfit</groupId>
+            <artifactId>outfit-rule</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.outfit</groupId>
+            <artifactId>outfit-infrastructure</artifactId>
+        </dependency>
+    </dependencies>
+</project>

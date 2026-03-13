@@ -1,0 +1,142 @@
+/** pages/addClothes/addClothes.wxml **/
+<view class="container">
+  <view class="form-card">
+    <view class="form-title">添加新衣服</view>
+
+    <!-- 品类选择 -->
+    <view class="form-group">
+      <text class="form-label">品类 *</text>
+      <view class="category-selector">
+        <view 
+          class="category-item {{category === 'TOP' ? 'active' : ''}}"
+          data-category="TOP"
+          bindtap="onCategorySelect"
+        >
+          <text class="category-icon">👕</text>
+          <text>上装</text>
+        </view>
+        <view 
+          class="category-item {{category === 'BOTTOM' ? 'active' : ''}}"
+          data-category="BOTTOM"
+          bindtap="onCategorySelect"
+        >
+          <text class="category-icon">👖</text>
+          <text>下装</text>
+        </view>
+        <view 
+          class="category-item {{category === 'OUTER' ? 'active' : ''}}"
+          data-category="OUTER"
+          bindtap="onCategorySelect"
+        >
+          <text class="category-icon">🧥</text>
+          <text>外套</text>
+        </view>
+        <view 
+          class="category-item {{category === 'SHOES' ? 'active' : ''}}"
+          data-category="SHOES"
+          bindtap="onCategorySelect"
+        >
+          <text class="category-icon">👟</text>
+          <text>鞋子</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 子品类 -->
+    <view class="form-group">
+      <text class="form-label">类型</text>
+      <input 
+        class="form-input"
+        placeholder="例如：T恤、衬衫、牛仔裤"
+        value="{{subCategory}}"
+        bindinput="onSubCategoryInput"
+      />
+    </view>
+
+    <!-- 颜色 -->
+    <view class="form-group">
+      <text class="form-label">颜色 *</text>
+      <view class="color-selector">
+        <view 
+          wx:for="{{colorOptions}}"
+          wx:key="*this"
+          class="color-item {{color === item ? 'active' : ''}}"
+          style="background: {{item}};"
+          data-color="{{item}}"
+          bindtap="onColorSelect"
+        ></view>
+      </view>
+      <input 
+        class="form-input"
+        placeholder="或其他颜色"
+        value="{{color}}"
+        bindinput="onColorInput"
+      />
+    </view>
+
+    <!-- 品牌 -->
+    <view class="form-group">
+      <text class="form-label">品牌</text>
+      <input 
+        class="form-input"
+        placeholder="例如：UNIQLO、ZARA"
+        value="{{brand}}"
+        bindinput="onBrandInput"
+      />
+    </view>
+
+    <!-- 适用季节 -->
+    <view class="form-group">
+      <text class="form-label">适用季节</text>
+      <view class="season-selector">
+        <view 
+          wx:for="{{seasonOptions}}"
+          wx:key="value"
+          class="season-item {{season === item.value ? 'active' : ''}}"
+          data-season="{{item.value}}"
+          bindtap="onSeasonSelect"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 场景标签 -->
+    <view class="form-group">
+      <text class="form-label">适用场景</text>
+      <view class="scene-selector">
+        <view 
+          wx:for="{{sceneOptions}}"
+          wx:key="value"
+          class="scene-item {{selectedScenes.includes(item.value) ? 'active' : ''}}"
+          data-scene="{{item.value}}"
+          bindtap="onSceneToggle"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-group">
+      <text class="form-label">备注</text>
+      <textarea 
+        class="form-textarea"
+        placeholder="添加备注信息..."
+        value="{{note}}"
+        bindinput="onNoteInput"
+      />
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="action-section">
+    <button 
+      class="btn-primary submit-btn" 
+      bindtap="onSubmit"
+      loading="{{loading}}"
+    >
+      保存
+    </button>
+  </view>
+</view>

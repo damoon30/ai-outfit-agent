@@ -1,0 +1,115 @@
+/** pages/index/index.wxml **/
+<view class="container">
+  <!-- 天气卡片 -->
+  <view class="weather-card">
+    <view class="weather-main">
+      <text class="weather-icon">{{weather.icon}}</text>
+      <view class="weather-info">
+        <text class="temperature">{{weather.temperature}}°</text>
+        <text class="weather-desc">{{weather.desc}} · {{weather.city}}</text>
+      </view>
+    </view>
+    <view class="weather-detail">
+      <view class="detail-item">
+        <text class="detail-label">湿度</text>
+        <text class="detail-value">{{weather.humidity}}%</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">风向</text>
+        <text class="detail-value">{{weather.wind}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 穿搭推荐卡片 -->
+  <view class="outfit-card" wx:if="{{outfit}}">
+    <view class="card-header">
+      <text class="outfit-theme">{{outfit.theme}}</text>
+      <view class="scene-tag">{{outfit.scene}}</view>
+    </view>
+
+    <!-- 穿搭展示 -->
+    <view class="outfit-display">
+      <view class="outfit-item" wx:if="{{outfit.top}}">
+        <view class="item-image">👕</view>
+        <view class="item-info">
+          <text class="item-name">{{outfit.top.name}}</text>
+          <text class="item-source {{outfit.top.type === 'WARDROBE' ? 'from-wardrobe' : 'from-product'}}">
+            {{outfit.top.type === 'WARDROBE' ? '来自衣柜' : '推荐购买'}}
+          </text>
+        </view>
+      </view>
+
+      <view class="outfit-item" wx:if="{{outfit.bottom}}">
+        <view class="item-image">👖</view>
+        <view class="item-info">
+          <text class="item-name">{{outfit.bottom.name}}</text>
+          <text class="item-source {{outfit.bottom.type === 'WARDROBE' ? 'from-wardrobe' : 'from-product'}}">
+            {{outfit.bottom.type === 'WARDROBE' ? '来自衣柜' : '推荐购买'}}
+          </text>
+        </view>
+      </view>
+
+      <view class="outfit-item" wx:if="{{outfit.outer}}">
+        <view class="item-image">🧥</view>
+        <view class="item-info">
+          <text class="item-name">{{outfit.outer.name}}</text>
+          <text class="item-source {{outfit.outer.type === 'WARDROBE' ? 'from-wardrobe' : 'from-product'}}">
+            {{outfit.outer.type === 'WARDROBE' ? '来自衣柜' : '推荐购买'}}
+          </text>
+        </view>
+      </view>
+
+      <view class="outfit-item" wx:if="{{outfit.shoes}}">
+        <view class="item-image">👟</view>
+        <view class="item-info">
+          <text class="item-name">{{outfit.shoes.name}}</text>
+          <text class="item-source {{outfit.shoes.type === 'WARDROBE' ? 'from-wardrobe' : 'from-product'}}">
+            {{outfit.shoes.type === 'WARDROBE' ? '来自衣柜' : '推荐购买'}}
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 推荐理由 -->
+    <view class="reasoning-section" wx:if="{{outfit.reasoning}}">
+      <view class="section-title">💡 推荐理由</view>
+      <text class="reasoning-text">{{outfit.reasoning}}</text>
+    </view>
+
+    <!-- 分享文案 -->
+    <view class="share-section" wx:if="{{outfit.shareCopy}}">
+      <view class="section-title">✨ 分享文案</view>
+      <view class="share-box">
+        <text class="share-text">{{outfit.shareCopy}}</text>
+        <button class="copy-btn" bindtap="copyShareText">复制</button>
+      </view>
+    </view>
+
+    <!-- 推荐商品 -->
+    <view class="products-section" wx:if="{{outfit.recommendedProducts && outfit.recommendedProducts.length > 0}}">
+      <view class="section-title">🛍️ 推荐单品</view>
+      <view class="product-list">
+        <view class="product-item" wx:for="{{outfit.recommendedProducts}}" wx:key="productId">
+          <view class="product-image">🛒</view>
+          <view class="product-info">
+            <text class="product-name">{{item.name}}</text>
+            <text class="product-price">¥{{item.price}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!outfit && !loading}}">
+    <text class="empty-icon">👔</text>
+    <text class="empty-text">还没有穿搭推荐</text>
+    <button class="btn-primary" bindtap="loadTodayOutfit">获取今日穿搭</button>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>正在生成穿搭方案...</text>
+  </view>
+</view>

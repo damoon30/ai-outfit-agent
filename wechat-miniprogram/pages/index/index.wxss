@@ -1,0 +1,285 @@
+/** pages/index/index.wxss **/
+.container {
+  padding: 20rpx;
+  padding-bottom: 40rpx;
+}
+
+/* 天气卡片 */
+.weather-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 24rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  color: #fff;
+}
+
+.weather-main {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.weather-icon {
+  font-size: 80rpx;
+  margin-right: 30rpx;
+}
+
+.weather-info {
+  flex: 1;
+}
+
+.temperature {
+  display: block;
+  font-size: 64rpx;
+  font-weight: 700;
+}
+
+.weather-desc {
+  display: block;
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+.weather-detail {
+  display: flex;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.2);
+  padding-top: 20rpx;
+}
+
+.detail-item {
+  flex: 1;
+}
+
+.detail-label {
+  display: block;
+  font-size: 24rpx;
+  opacity: 0.7;
+  margin-bottom: 8rpx;
+}
+
+.detail-value {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+
+/* 穿搭卡片 */
+.outfit-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.outfit-theme {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.scene-tag {
+  background: #fff0f0;
+  color: #ff6b6b;
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 24rpx;
+}
+
+/* 穿搭展示 */
+.outfit-display {
+  margin-bottom: 30rpx;
+}
+
+.outfit-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.outfit-item:last-child {
+  border-bottom: none;
+}
+
+.item-image {
+  width: 100rpx;
+  height: 100rpx;
+  background: #f8f8f8;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  margin-right: 24rpx;
+}
+
+.item-info {
+  flex: 1;
+}
+
+.item-name {
+  display: block;
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.item-source {
+  display: inline-block;
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+.from-wardrobe {
+  background: #e8f5e9;
+  color: #4caf50;
+}
+
+.from-product {
+  background: #fff3e0;
+  color: #ff9800;
+}
+
+/* 推荐理由 */
+.reasoning-section {
+  margin-bottom: 30rpx;
+  padding: 24rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.reasoning-text {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* 分享文案 */
+.share-section {
+  margin-bottom: 30rpx;
+}
+
+.share-box {
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  position: relative;
+}
+
+.share-text {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+  padding-right: 100rpx;
+}
+
+.copy-btn {
+  position: absolute;
+  right: 20rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #ff6b6b;
+  color: #fff;
+  font-size: 24rpx;
+  padding: 10rpx 24rpx;
+  border-radius: 24rpx;
+  border: none;
+  line-height: 1.5;
+}
+
+.copy-btn::after {
+  border: none;
+}
+
+/* 推荐商品 */
+.products-section {
+  border-top: 1rpx solid #f0f0f0;
+  padding-top: 30rpx;
+}
+
+.product-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.product-item {
+  width: calc(50% - 10rpx);
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+.product-image {
+  width: 100%;
+  height: 160rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  margin-bottom: 16rpx;
+}
+
+.product-name {
+  display: block;
+  font-size: 26rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.product-price {
+  display: block;
+  font-size: 28rpx;
+  color: #ff6b6b;
+  font-weight: 600;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 100rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+  display: block;
+}
+
+.empty-text {
+  display: block;
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 40rpx;
+}
+
+.empty-state .btn-primary {
+  width: 300rpx;
+}
+
+/* 加载状态 */
+.loading {
+  text-align: center;
+  padding: 100rpx 40rpx;
+  color: #999;
+}
